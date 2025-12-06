@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 97%; /* #F7F7F7 */
+    --foreground: 220 13% 10%; /* #0F1115 approximate */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 10%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 10%;
+ 
+    --primary: 220 13% 7%; /* #0F1115 */
+    --primary-foreground: 0 0% 100%;
+ 
+    --secondary: 220 10% 18%; /* #2A2D34 */
+    --secondary-foreground: 0 0% 100%;
+ 
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 46%;
+ 
+    --accent: 217 91% 60%; /* #3B82F6 */
+    --accent-foreground: 0 0% 100%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 71.4% 4.1%;
+ 
+    --radius: 0.75rem; /* 12px */
+  }
+ 
+  .dark {
+    --background: 220 13% 7%;
+    --foreground: 210 40% 98%;
+ 
+    --card: 220 13% 10%;
+    --card-foreground: 210 40% 98%;
+ 
+    --popover: 220 13% 10%;
+    --popover-foreground: 210 40% 98%;
+ 
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+ 
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+ 
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+ 
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+ 
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
