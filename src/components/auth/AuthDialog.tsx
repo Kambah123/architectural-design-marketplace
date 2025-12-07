@@ -58,6 +58,7 @@ export function AuthDialog() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
+                            autoComplete="username"
                         />
                     </div>
                     <div className="space-y-2">
@@ -69,6 +70,7 @@ export function AuthDialog() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
+                            autoComplete="current-password"
                         />
                     </div>
 
