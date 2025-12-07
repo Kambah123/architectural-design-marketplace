@@ -62,7 +62,37 @@ export const get = query({
     const design = await ctx.db.get(args.id);
     if (!design) return null;
     const author = await ctx.db.get(design.authorId);
-    return { ...design, author };
+
+    // Check if current user has purchased
+    const identity = await ctx.auth.getUserIdentity();
+    let hasPurchased = false;
+
+    if (identity) {
+      const user = await ctx.db.query("users")
+        .withIndex("email", (q) => q.eq("email", identity.email!))
+        .first();
+
+      if (user) {
+        // Check purchases table
+        const purchase = await ctx.db.query("purchases")
+          .withIndex("by_payment_ref") // optimization: use proper index if available or filtering
+          .filter(q =>
+            q.and(
+              q.eq(q.field("buyerId"), user._id),
+              q.eq(q.field("designId"), design._id),
+              q.eq(q.field("status"), "completed")
+            )
+          )
+          .first();
+
+        if (purchase) hasPurchased = true;
+
+        // Also author owns their design
+        if (user._id === design.authorId) hasPurchased = true;
+      }
+    }
+
+    return { ...design, author, hasPurchased };
   }
 });
 
