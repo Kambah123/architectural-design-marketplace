@@ -23,7 +23,7 @@ export const list = query({
     else if (args.category && args.category !== "all") {
       designs = await ctx.db
         .query("designs")
-        .withIndex("by_category", (q) => q.eq("category", args.category))
+        .withIndex("by_category", (q) => q.eq("category", args.category!))
         .order("desc")
         .take(args.limit || 50);
     }

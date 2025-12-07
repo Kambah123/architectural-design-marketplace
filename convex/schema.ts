@@ -33,6 +33,7 @@ const applicationTables = {
     isPublic: v.boolean(),
     isFeatured: v.boolean(),
     moderationNotes: v.optional(v.string()),
+    createdAt: v.number(),
   })
     .index("by_author", ["authorId"])
     .index("by_status", ["status"])

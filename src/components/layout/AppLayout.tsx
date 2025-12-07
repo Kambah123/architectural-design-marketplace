@@ -1,11 +1,20 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { useConvexAuth } from "convex/react";
-import { SignInButton, UserButton } from "@clerk/clerk-react";
-import { Home, ShoppingBag, UploadCloud, Trophy, User, Search, Menu } from "lucide-react";
+import { useConvexAuth, useAuthActions } from "@convex-dev/auth/react";
+import { Home, ShoppingBag, UploadCloud, Trophy, User, LogOut } from "lucide-react";
 import { Button } from "../ui/button";
+import { AuthDialog } from "../auth/AuthDialog";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function AppLayout() {
     const { isAuthenticated, isLoading } = useConvexAuth();
+    const { signOut } = useAuthActions();
     const location = useLocation();
 
     const navItems = [
@@ -58,13 +67,29 @@ export function AppLayout() {
                         {isLoading ? (
                             <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
                         ) : isAuthenticated ? (
-                            <Link to="/profile">
-                                <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold ring-2 ring-background">
-                                    U
-                                </div>
-                            </Link>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold ring-2 ring-background cursor-pointer">
+                                        U
+                                    </div>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem asChild>
+                                        <Link to="/profile" className="cursor-pointer">Profile</Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild>
+                                        <Link to="/upload" className="cursor-pointer">Upload Design</Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive">
+                                        <LogOut className="mr-2 h-4 w-4" /> Log out
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         ) : (
-                            <Button size="sm" className="rounded-full px-4">Sign In</Button>
+                            <AuthDialog />
                         )}
                     </div>
                 </div>
@@ -97,14 +122,21 @@ export function AppLayout() {
                         <UploadCloud className={`h-5 w-5 ${location.pathname === "/upload" ? "fill-primary/20" : ""}`} />
                         <span className="text-[10px] font-medium">Upload</span>
                     </Link>
-                    <Link
-                        to="/profile"
-                        className={`flex flex-col items-center gap-1 p-2 transition-colors ${location.pathname === "/profile" ? "text-primary" : "text-muted-foreground"
-                            }`}
-                    >
-                        <User className={`h-5 w-5 ${location.pathname === "/profile" ? "fill-primary/20" : ""}`} />
-                        <span className="text-[10px] font-medium">Profile</span>
-                    </Link>
+                    {isAuthenticated ? (
+                        <Link
+                            to="/profile"
+                            className={`flex flex-col items-center gap-1 p-2 transition-colors ${location.pathname === "/profile" ? "text-primary" : "text-muted-foreground"
+                                }`}
+                        >
+                            <User className={`h-5 w-5 ${location.pathname === "/profile" ? "fill-primary/20" : ""}`} />
+                            <span className="text-[10px] font-medium">Profile</span>
+                        </Link>
+                    ) : (
+                        <div className="flex flex-col items-center gap-1 p-2 text-muted-foreground">
+                            <User className="h-5 w-5" />
+                            <span className="text-[10px] font-medium">Sign In</span>
+                        </div>
+                    )}
                 </nav>
             </div>
         </div>
